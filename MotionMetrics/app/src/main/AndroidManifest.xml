@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Development permission: only works after "adb shell pm grant". -->
+    <uses-permission android:name="android.permission.READ_LOGS" tools:ignore="ProtectedPermissions" />
+
+    <queries>
+        <package android:name="com.oculus.ovrmonitormetricsservice" />
+    </queries>
+
+    <application
+        android:label="Motion Metrics"
+        android:icon="@drawable/icon"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <meta-data android:name="com.oculus.supportedDevices" android:value="quest3|quest3s" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden">
+            <layout android:defaultWidth="1100dp" android:defaultHeight="700dp"
+                android:minWidth="600dp" android:minHeight="400dp" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".HudActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.motionmetrics.hud"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden">
+            <layout android:defaultWidth="420dp" android:defaultHeight="260dp"
+                android:minWidth="220dp" android:minHeight="140dp" />
+        </activity>
+
+        <service android:name=".MonitorService" android:exported="false" />
+    </application>
+</manifest>
